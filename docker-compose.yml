@@ -1,0 +1,17 @@
+services:
+  debian-vm:
+    build: .
+    container_name: debian-vm
+    ports:
+      - "6080:6080"   # noVNC (navegador)
+      - "5901:5901"   # VNC (cliente nativo, ex: TigerVNC/Remmina)
+    environment:
+      VNC_RESOLUTION: "1280x800"
+      VNC_COL_DEPTH: "24"
+    shm_size: "1gb"
+    volumes:
+      - vm-home:/home/debian
+    restart: unless-stopped
+
+volumes:
+  vm-home:
